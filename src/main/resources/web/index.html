@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva de Canchas</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<header class="cab">
+  <div class="marca">Reserva de Canchas</div>
+  <nav id="menu" class="oculto">
+    <button class="tab on" data-v="reserva">Nueva reserva</button>
+    <button class="tab" data-v="mis">Mis reservas</button>
+    <button class="tab" data-v="pagar">Pagar cuota</button>
+    <button class="tab" data-v="estado">Estado de pagos</button>
+  </nav>
+  <div id="usr" class="oculto"><span id="saludo"></span> · <button id="btnSalir" class="salir">Salir</button></div>
+</header>
+
+<main>
+  <section id="login" class="card login">
+    <h1>Iniciar sesión</h1>
+    <label>Usuario <input id="usuario" placeholder="alexander"></label>
+    <label>Clave <input id="clave" type="password" placeholder="1234"></label>
+    <button id="btnLogin" class="principal">Ingresar</button>
+    <p id="msgLogin" class="msg"></p>
+  </section>
+
+  <section id="v-reserva" class="oculto">
+    <div id="rGrid" class="grid2">
+      <div class="card">
+        <h1>Nueva reserva</h1>
+        <p class="sub">Elige cancha y horario, agrega a los participantes y la cuota se calcula sola.</p>
+        <div class="fila">
+          <label>Deporte <select id="deporte"></select></label>
+          <label>Cancha <select id="cancha"></select></label>
+        </div>
+        <div class="fila">
+          <label>Fecha <input id="fecha" type="date"></label>
+          <label>Hora de inicio <input id="inicio" type="time"></label>
+          <label>Hora de fin <input id="fin" type="time"></label>
+        </div>
+        <label>Participantes (el organizador cuenta como uno)
+          <input id="nuevoPart" placeholder="Escribe un usuario y presiona Enter">
+        </label>
+        <div id="chips" class="chips"></div>
+        <p id="rAyuda" class="sub"></p>
+      </div>
+      <aside class="card">
+        <h2>Resumen</h2>
+        <div class="row"><span>Tarifa</span><b id="rTarifa"></b></div>
+        <div class="row"><span>Duración</span><b id="rHoras"></b></div>
+        <div class="row"><span>Participantes</span><b id="rPart"></b></div>
+        <div class="etq">Monto total</div>
+        <div class="grande" id="rMonto"></div>
+        <div class="etq">Cuota por persona</div>
+        <div class="grande verde" id="rCuota"></div>
+        <div class="aviso">Al confirmar se valida que el horario no se cruce con otra reserva.</div>
+        <button id="btnReservar" class="principal">Confirmar reserva</button>
+        <p id="msgReserva" class="msg"></p>
+      </aside>
+    </div>
+    <div id="rOk" class="card exito oculto"></div>
+  </section>
+
+  <section id="v-mis" class="card oculto">
+    <h1>Mis reservas</h1>
+    <div class="tabla"><table>
+      <thead><tr><th>Reserva</th><th>Cancha</th><th>Horario</th><th>Monto</th><th>Pagos</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="misLista"></tbody>
+    </table></div>
+    <p id="msgMis" class="msg"></p>
+  </section>
+
+  <section id="v-pagar" class="oculto">
+    <div class="card">
+      <h1>Pagar cuota</h1>
+      <p class="sub">Aquí aparecen tus cuotas y las de las reservas que organizas.</p>
+      <div class="tabla"><table>
+        <thead><tr><th>Participante</th><th>Reserva</th><th>Fecha</th><th>Cuota</th><th></th></tr></thead>
+        <tbody id="pagarLista"></tbody>
+      </table></div>
+      <p id="msgPagar" class="msg"></p>
+    </div>
+    <div id="pagoForm" class="card oculto" style="margin-top:18px">
+      <h2 id="pagoInfo"></h2>
+      <div class="fila">
+        <label>Medio de pago
+          <select id="medio">
+            <option>EFECTIVO</option><option>YAPE</option><option>PLIN</option>
+            <option>TARJETA</option><option>TRANSFERENCIA</option>
+          </select>
+        </label>
+        <label>Número de operación <input id="operacion" placeholder="123456"></label>
+      </div>
+      <button id="btnPagar" class="principal">Registrar pago</button>
+    </div>
+  </section>
+
+  <section id="v-estado" class="card oculto">
+    <h1>Estado de pagos</h1>
+    <label>Reserva <select id="selReserva"></select></label>
+    <p id="msgEstado" class="msg"></p>
+    <div id="estadoDatos" class="oculto">
+      <div class="encab"><p id="eTitulo" class="sub"></p><span id="eEstado"></span></div>
+      <div class="stats">
+        <div class="stat"><div class="etq">Pagaron</div><div class="grande verde" id="ePagaron"></div></div>
+        <div class="stat"><div class="etq">Faltan</div><div class="grande" id="eFaltan"></div></div>
+        <div class="stat"><div class="etq">Recaudado</div><div class="grande" id="eRecaudado"></div></div>
+        <div class="stat"><div class="etq">Falta recaudar</div><div class="grande" id="eFalta"></div></div>
+      </div>
+      <div class="barra"><div id="eBarra"></div></div>
+      <p id="ePct" class="sub"></p>
+      <div class="tabla"><table>
+        <thead><tr><th>Participante</th><th>Cuota</th><th>Estado</th><th>Medio</th><th>Operación</th><th>Fecha de pago</th></tr></thead>
+        <tbody id="eFilas"></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
